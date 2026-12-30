@@ -1,14 +1,28 @@
 # XGIF
 
-**Copy the link in X → open Paste in XGIF → choose a GIF size → wait for “Saved to gallery”.**
+**Hold a GIF in the official X app → choose GIF or Small GIF → wait for “Saved to gallery”.**
 
-**[Download XGIF.apk](https://github.com/MoonBlackTea233/XGIF/releases/download/v0.1.0-alpha.6/XGIF.apk)** · [Release and checksums](https://github.com/MoonBlackTea233/XGIF/releases/tag/v0.1.0-alpha.6) · [简体中文](README.md)
+**[Download XGIF.apk](https://github.com/MoonBlackTea233/XGIF/releases/download/v0.1.0-alpha.7/XGIF.apk)** · [Release and checksums](https://github.com/MoonBlackTea233/XGIF/releases/tag/v0.1.0-alpha.7) · [简体中文](README.md)
 
-Android 10+ · 0.1.0 Alpha 6 · No root required · [MIT](LICENSE)
+Android 10+ · 0.1.0 Alpha 7 prerelease · No root required · [MIT](LICENSE)
 
-## Save a GIF to your phone
+## Save with a long press
 
-**If all you see is a link copied message, the GIF still needs to be saved. Start at step 2.** These steps work without Accessibility or the floating button.
+1. **Set up once.** In XGIF, open **Hold in X** → **Enable in Accessibility**. Read the disclosure, tap **Open settings** and enable **XGIF · Hold GIFs in X**.
+2. **Open X.** Return to XGIF and tap **Enable ball and saving** → **Open X**. Tap the floating button to switch between active (purple) and paused (gray).
+3. **Hold the GIF** in a public post for half a second. In full screen, hold inside the four corner marks. If they are missing, tap the player once to reveal the controls.
+4. **Choose GIF or Small GIF** in the XGIF menu. Select the animation if prompted. **MP4** saves the original video.
+5. **Keep browsing** while XGIF saves in the background. Tap × to cancel. When you see **Saved to gallery**, find the GIF in your gallery or in `Pictures/XGIF`.
+
+<img src="docs/viewer-en.png" width="242" alt="Hold in X settings rendered in a test environment">
+
+Hold the animation itself. The floating button only pauses and resumes detection. Start swipes outside the corner marks in full screen.
+
+Choosing a format **replaces the clipboard contents** with the link from X. XGIF reads the new link in a brief, visible overlay and saves in the background without opening the Paste page. Compatibility varies by phone and X version.
+
+## What if X only copied the link?
+
+If no download starts and you already copied the link, start at step 2 below. If the progress bar appears, wait for the result without pasting again. Manual saving works without Accessibility.
 
 1. **Copy the link in X.** Open the original public post, hold the GIF and tap **Copy GIF link**. If that option is missing, open the post’s share menu and tap **Copy link**.
 2. **Switch to XGIF.** Tap the **Paste** tab, then **Paste and choose format**. Keep the link on your clipboard until XGIF reads it.
@@ -22,18 +36,7 @@ Android 10+ · 0.1.0 Alpha 6 · No root required · [MIT](LICENSE)
 
 For a shortcut, tap **Add Quick Settings tile** on the **Paste** tab. Next time, copy the link, pull down Quick Settings and tap **Paste X GIF** to go straight to step 3.
 
-## Optional long-press menu in X
-
-In the published Alpha 6, **Hold in X** attempts to copy the link and open the XGIF save window. The Alpha 7 test build reads the fresh link in a short-lived, visible overlay and saves in the background while you browse X. Tap × on the progress bar to cancel. This depends on your phone and X version. **If the link was copied but the download never started, open XGIF and follow steps 2–4 above.** If a download is already running, wait for it to finish without pasting again.
-
-1. Open **Hold in X** and tap **Enable in Accessibility**. Review the disclosure and turn on **XGIF · Hold GIFs in X** in Android settings.
-2. Return to XGIF, tap **Enable ball and saving**, then **Open X**.
-3. Hold a GIF for half a second. In full screen, press inside the four corner marks. If the marks are missing, tap the player once to reveal the controls. Start swipes outside the marks.
-4. Choose **GIF** or **Small GIF** in the XGIF menu. Copying the link **replaces your clipboard contents**. Select the GIF if prompted and wait for **Saved to gallery**.
-
-<img src="docs/viewer-en.png" width="254" alt="Optional Hold in X settings rendered in a test environment">
-
-Tap the floating button to pause or resume, and drag to move it. It appears only in X. The service runs in its own process with no session timeout. Closing the settings screen preserves your choice. When Android reconnects the service, XGIF restores the previous state. Check **Background operation** if a device restricts background activity or auto-start. If Android revokes access, only you can enable it again.
+Drag the floating button to reposition it. It appears only in X. The service runs in its own process with no session timeout. Closing the settings screen preserves your choice. When Android reconnects the service, XGIF restores the previous state. Check **Background operation** if a device restricts background activity or auto-start. If Android revokes access, only you can enable it again.
 
 Use **Language** to choose English, 简体中文, 繁體中文, 日本語, 한국어, Español, Русский, Français, العربية or the system default. Compatibility with X menus varies across versions and locales. Sharing a post to XGIF and pasting a link work without Accessibility.
 
@@ -45,7 +48,7 @@ Save only content you have permission to use. XGIF supports GIFs attached direct
 
 ## Build
 
-With JDK 17, Android SDK 36 and Build Tools 35.0.0, run `./gradlew :app:assembleLab :app:testLabUnitTest` or use `.\gradlew.bat` on Windows. The output is `app/build/outputs/apk/lab/app-lab.apk`. This prerelease uses the same package and local debug signing key as Lab 5. Your own build uses a different key. Use a dedicated release key for distribution.
+With JDK 17, Android SDK 36 and Build Tools 35.0.0, run `./gradlew :app:assembleLab :app:testLabUnitTest` or use `.\gradlew.bat` on Windows. The output is `app/build/outputs/apk/lab/app-lab.apk`. This prerelease uses the same package and local debug signing key as Alpha 6. Your own build uses a different key. Use a dedicated release key for distribution.
 
 The optional `:app:assembleDebug` build omits Accessibility and handles the [mobile browser userscript](web/xgif.user.js). Run `node --test tools/tests/longpress.test.cjs` for gesture tests. Android tests use simulated X controls. Device-specific background behavior and interaction with live X menus still require testing.
 
