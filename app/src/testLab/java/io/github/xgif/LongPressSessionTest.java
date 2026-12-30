@@ -45,12 +45,11 @@ public class LongPressSessionTest {
         assertEquals(0, s.count() + s.shown() + s.links() + s.note());
     }
 
-    @Test public void requestsAreSingleUseAndNewerReplacesOlder() {
-        CopyRequest old = CopyRequest.begin(VideoExporter.Mode.SMALL);
-        CopyRequest latest = CopyRequest.begin(VideoExporter.Mode.MP4);
-        assertNull(CopyRequest.take(old.id));
-        assertSame(latest, CopyRequest.take(latest.id));
-        assertNull(CopyRequest.take(latest.id));
+    @Test public void mediaPositionRequiresAnExplicitVideoPath() {
+        assertEquals(3, CopyRequest.position("https://x.com/i/status/1234/video/3?s=20"));
+        assertEquals(0, CopyRequest.position("https://x.com/test/status/1234/photo/2"));
+        assertEquals(0, CopyRequest.position("https://x.com/test/status/1234?next=/video/3"));
+        assertEquals(0, CopyRequest.position("https://outside.test/status/10/video/3"));
     }
 
     @Test public void previousAndExpiredClipCannotTriggerSave() {

@@ -81,6 +81,25 @@ public class GifMenuTest {
         assertNull(GifMenu.find(fake));
     }
 
+    @Test public void singleActionNeedsACompactNativePopup() {
+        AccessibilityNodeInfo copy = node("复制动图链接", 620, true);
+        AccessibilityNodeInfo root = group(copy);
+        root.setClassName("android.widget.PopupWindow");
+        assertNull(GifMenu.find(root));
+        root.setBoundsInScreen(new Rect(0, 595, 390, 715));
+        assertEquals(copy, GifMenu.find(root));
+        root.setClassName("android.widget.FrameLayout");
+        assertNull(GifMenu.find(root));
+    }
+
+    @Test public void recognizesHorizontalMenuWithTwoDistinctActions() {
+        AccessibilityNodeInfo copy = node("复制 GIF 的链接", 620, true);
+        copy.setBoundsInScreen(new Rect(10, 620, 182, 688));
+        AccessibilityNodeInfo other = node("发布动图", 620, true);
+        other.setBoundsInScreen(new Rect(200, 620, 380, 688));
+        assertEquals(copy, GifMenu.find(group(copy, other)));
+    }
+
     @Test public void rejectsUnusableRows() {
         for (int i = 0; i < 7; i++) {
             AccessibilityNodeInfo copy = node("复制 GIF 链接", 620, true);

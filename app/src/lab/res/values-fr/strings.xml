@@ -3,13 +3,13 @@
     <string name="ball_off">XGIF en pause. Touchez pour reprendre. Faites glisser pour déplacer.</string>
     <string name="direct_label">Impossible d’identifier un bouton unique pour copier le lien du GIF. Aucune action effectuée.</string>
     <string name="direct_links">Liens</string>
-    <string name="direct_ready">Lien reçu. Consultez la fenêtre d’enregistrement.</string>
+    <string name="direct_ready">Lien reçu. Enregistrement en arrière-plan…</string>
     <string name="direct_armed">Activez le bouton flottant dans X. Vous pourrez le mettre en pause à tout moment.</string>
     <string name="direct_notice">Le choix du format remplace le presse-papiers par le lien et enregistre le GIF dans la galerie. L’identifiant du post est envoyé à FxTwitter.</string>
     <string name="direct_seen">Appuyez longuement sur le GIF ou dans le cadre en plein écran.</string>
     <string name="direct_changed">Le menu de X a changé. Rien n’a été copié. Répétez l’appui long.</string>
     <string name="direct_click_error">La copie dans X a échoué. Rien n’a été enregistré.</string>
-    <string name="direct_launch">Copie demandée. Si la fenêtre ne s’ouvre pas, Android l’a peut-être bloquée.</string>
+    <string name="direct_launch">Lecture du lien X…</string>
     <string name="direct_stale">Aucun nouveau lien reçu à temps. Le contenu précédent a été ignoré.</string>
     <string name="direct_bad">Lien non pris en charge. Aucune donnée envoyée.</string>
     <string name="float_paused">En pause. Touchez le bouton gris dans X pour reprendre.</string>
@@ -77,4 +77,7 @@
     <string name="background_note">Fermer XGIF ne désactive pas l’enregistrement. Le bouton apparaît seulement dans X. S’il disparaît après la fermeture des applications récentes, vérifiez le démarrage automatique, l’activité en arrière-plan et la batterie. Certains téléphones permettent d’épingler XGIF dans les applications récentes. Si le système a désactivé le service, réactivez-le manuellement.</string>
     <string name="sheet_save">Enregistrer le GIF</string>
     <string name="sheet_direct">Choisissez un format pour enregistrer dans la galerie.</string>
+    <string name="direct_focus">Lien illisible. Appuyez à nouveau longuement ou utilisez Coller.</string>
+    <string name="direct_cancelled">Enregistrement annulé.</string>
+    <string name="direct_busy">Enregistrement en cours. Veuillez patienter.</string>
 </resources>

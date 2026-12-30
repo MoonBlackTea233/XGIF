@@ -3,13 +3,13 @@
     <string name="ball_off">‏XGIF متوقف مؤقتًا. اضغط للاستئناف واسحب للتحريك.</string>
     <string name="direct_label">تعذر تحديد زر نسخ رابط GIF بدقة. لم يتم الضغط على أي زر.</string>
     <string name="direct_links">الروابط</string>
-    <string name="direct_ready">تم استلام الرابط. راجع نافذة الحفظ لمعرفة النتيجة.</string>
+    <string name="direct_ready">تم استلام الرابط. جارٍ الحفظ في الخلفية…</string>
     <string name="direct_armed">فعّل الزر العائم في X. يمكنك إيقافه مؤقتًا متى شئت.</string>
     <string name="direct_notice">عند اختيار الصيغة يُستبدل محتوى الحافظة بالرابط وتُحفظ الصورة في المعرض. يُرسل معرّف المنشور إلى FxTwitter.</string>
     <string name="direct_seen">اضغط مطوّلًا على الصورة في المنشور أو داخل الإطار في وضع ملء الشاشة.</string>
     <string name="direct_changed">تغيّرت قائمة X ولم يتم النسخ. اضغط مطوّلًا مرة أخرى.</string>
     <string name="direct_click_error">تعذر النسخ من X ولم يتم الحفظ.</string>
-    <string name="direct_launch">تم طلب النسخ. إذا لم تظهر نافذة الحفظ فربما منعها النظام.</string>
+    <string name="direct_launch">جارٍ قراءة رابط X الجديد…</string>
     <string name="direct_stale">لم يصل رابط جديد في الوقت المحدد. تم تجاهل المحتوى السابق.</string>
     <string name="direct_bad">الرابط غير مدعوم. لم تُرسل أي بيانات.</string>
     <string name="float_paused">متوقف مؤقتًا. اضغط على الزر الرمادي في X للاستئناف.</string>
@@ -77,4 +77,7 @@
     <string name="background_note">لا يتوقف الحفظ عند إغلاق XGIF. يظهر الزر داخل X فقط. إذا اختفى بعد مسح التطبيقات الأخيرة فتحقق من التشغيل التلقائي ونشاط الخلفية وقيود البطارية. تتيح بعض الهواتف تثبيت XGIF بين التطبيقات الأخيرة. إذا عطّل النظام تسهيل الاستخدام، فعّله يدويًا.</string>
     <string name="sheet_save">حفظ صورة GIF</string>
     <string name="sheet_direct">اختر صيغة للحفظ في المعرض.</string>
+    <string name="direct_focus">تعذرت قراءة الرابط. اضغط مطولًا مرة أخرى أو استخدم اللصق.</string>
+    <string name="direct_cancelled">تم إلغاء الحفظ.</string>
+    <string name="direct_busy">انتظر حتى تنتهي عملية الحفظ الحالية.</string>
 </resources>

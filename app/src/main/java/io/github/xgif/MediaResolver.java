@@ -33,8 +33,10 @@ public final class MediaResolver {
     public static final class Item {
         public final String url;
         public final int width, height;
+        final int position;
 
-        private Item(String url, int width, int height) {
+        private Item(String url, int width, int height, int position) {
+            this.position = position;
             this.url = url;
             this.width = width;
             this.height = height;
@@ -55,7 +57,7 @@ public final class MediaResolver {
     static Item directGif(String url) {
         if (!isVideoUrl(url) || !URI.create(url).getRawPath()
                 .matches("/tweet_video/[A-Za-z0-9_-]+[.]mp4")) return null;
-        return new Item(url, 0, 0);
+        return new Item(url, 0, 0, 0);
     }
 
     public static List<Item> resolve(String postId) throws IOException {
@@ -84,6 +86,7 @@ public final class MediaResolver {
         JSONObject media = post.optJSONObject("media");
         if (media == null) return Collections.emptyList();
         JSONArray entries = media.optJSONArray("all");
+        boolean complete = entries != null;
         if (entries == null) entries = media.optJSONArray("videos");
         if (entries == null) return Collections.emptyList();
         List<Item> results = new ArrayList<>();
@@ -93,7 +96,7 @@ public final class MediaResolver {
             String url = item.optString("url");
             if (!isVideoUrl(url)) url = mp4From(item.optJSONArray("formats"));
             if (url == null) throw new Failure("INVALID_RESPONSE");
-            results.add(new Item(url, item.optInt("width"), item.optInt("height")));
+            results.add(new Item(url, item.optInt("width"), item.optInt("height"), complete ? i + 1 : 0));
         }
         return results;
     }

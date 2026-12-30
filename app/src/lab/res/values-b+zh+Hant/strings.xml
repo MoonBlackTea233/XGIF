@@ -3,13 +3,13 @@
     <string name="ball_off">XGIF 已暫停。輕點開啟，拖動換位置。</string>
     <string name="direct_label">看到了「複製 GIF 連結」，但無法確認唯一可點擊的選單項，未執行操作。</string>
     <string name="direct_links">取得連結</string>
-    <string name="direct_ready">已取得動圖連結，儲存結果請看儲存視窗。</string>
+    <string name="direct_ready">已取得連結，正在背景儲存…</string>
     <string name="direct_armed">開啟後會在 X 中持續顯示懸浮球，隨時可暫停。</string>
     <string name="direct_notice">選好格式後，將自動複製 GIF 連結並儲存到相簿。原剪貼簿內容會被覆蓋。貼文編號會傳送給 FxTwitter 查詢。</string>
     <string name="direct_seen">請長按貼文內的 GIF，或在全螢幕標記內長按畫面。</string>
     <string name="direct_changed">X 選單已變化，沒有執行複製。請重新長按動圖。</string>
     <string name="direct_click_error">X 未響應「複製 GIF 連結」，沒有儲存。</string>
-    <string name="direct_launch">已請求複製。如果沒有彈出儲存視窗，可能是系統攔截了視窗。</string>
+    <string name="direct_launch">正在讀取剛複製的 X 連結…</string>
     <string name="direct_stale">未能及時取得新連結，已忽略原剪貼簿內容。請再長按一次。</string>
     <string name="direct_bad">取得的新內容不是支持的 X 貼文或動圖連結，未發起網路請求。</string>
     <string name="float_paused">直存已暫停。輕點 X 里的灰色懸浮球即可恢復。</string>
@@ -77,4 +77,7 @@
   <string name="background_note">關閉 XGIF 主介面後，直存仍可運行。懸浮球僅在 X 內顯示。如果清理最近任務後失效，請在應用程式設定中檢查背景活動、自啟動和電池限制。部分手機還可以在最近任務中鎖定 XGIF。如果系統關閉了無障礙開關，需要手動重新開啟。</string>
     <string name="sheet_save">儲存動圖</string>
     <string name="sheet_direct">選擇格式，儲存到相簿。</string>
+    <string name="direct_focus">無法讀取連結。請重新長按，或使用「貼上儲存」。</string>
+    <string name="direct_cancelled">已取消儲存。</string>
+    <string name="direct_busy">正在儲存上一張動圖，請稍候。</string>
 </resources>

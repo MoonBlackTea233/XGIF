@@ -3,13 +3,13 @@
     <string name="ball_off">XGIF на паузе. Нажмите для запуска. Перетащите для перемещения.</string>
     <string name="direct_label">Не удалось однозначно определить кнопку копирования ссылки на GIF. Действие отменено.</string>
     <string name="direct_links">Ссылок</string>
-    <string name="direct_ready">Ссылка получена. Проверьте окно сохранения.</string>
+    <string name="direct_ready">Ссылка получена. Сохранение в фоне…</string>
     <string name="direct_armed">Включите плавающую кнопку для работы в X. Её можно приостановить в любой момент.</string>
     <string name="direct_notice">Выбор формата заменит содержимое буфера обмена ссылкой и сохранит GIF в галерею. ID поста будет отправлен в FxTwitter.</string>
     <string name="direct_seen">Удерживайте GIF в посте или внутри рамки на полном экране.</string>
     <string name="direct_changed">Меню X изменилось. Ничего не скопировано. Снова удерживайте GIF.</string>
     <string name="direct_click_error">Копирование в X не удалось. Файл не сохранён.</string>
-    <string name="direct_launch">Запрошено копирование. Если окно не открылось, его могла заблокировать система.</string>
+    <string name="direct_launch">Чтение новой ссылки X…</string>
     <string name="direct_stale">Новая ссылка не получена вовремя. Прежнее содержимое буфера не использовано.</string>
     <string name="direct_bad">Ссылка не поддерживается. Данные не отправлены.</string>
     <string name="float_paused">Пауза. Нажмите серую кнопку в X для продолжения.</string>
@@ -77,4 +77,7 @@
     <string name="background_note">Закрытие XGIF не отключает сохранение. Кнопка видна только в X. Если она пропала после очистки недавних приложений, проверьте автозапуск, фоновую работу и экономию энергии. На некоторых устройствах можно закрепить XGIF в недавних. Если система отключила службу, включите её вручную.</string>
     <string name="sheet_save">Сохранить GIF</string>
     <string name="sheet_direct">Выберите формат для сохранения в галерею.</string>
+    <string name="direct_focus">Не удалось прочитать ссылку. Повторите долгое нажатие или вставьте ссылку.</string>
+    <string name="direct_cancelled">Сохранение отменено.</string>
+    <string name="direct_busy">Дождитесь окончания сохранения.</string>
 </resources>

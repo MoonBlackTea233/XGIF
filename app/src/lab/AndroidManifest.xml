@@ -19,8 +19,7 @@
                 <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity>
-        <!-- Keep the single-use copy handoff in the same process as the helper. -->
-        <activity android:name=".PasteActivity" android:exported="false" android:process=":viewer"
+        <activity android:name=".PasteActivity" android:exported="false"
             android:theme="@style/PasteTheme" android:excludeFromRecents="true"
             android:taskAffinity="io.github.xgif.lab.paste"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>

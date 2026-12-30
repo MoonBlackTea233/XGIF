@@ -39,11 +39,10 @@ public class LabUiTest {
         }
     }
 
-    @Test public void sharingNeverConsumesAPendingCopy() {
-        CopyRequest pending = CopyRequest.begin(VideoExporter.Mode.SMALL);
+    @Test public void sharingNeverStartsAnAutomaticSave() {
         try (var c = Robolectric.buildActivity(LabActivity.class, share()).setup()) {
             assertNull(shadowOf(c.get()).getNextStartedActivity());
-            assertSame(pending, CopyRequest.take(pending.id));
+            assertNull(ShadowDialog.getLatestDialog());
         }
     }
 

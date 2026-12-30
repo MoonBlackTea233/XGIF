@@ -15,7 +15,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import io.github.xgif.VideoExporter.Mode;
-import io.github.xgif.VideoExporter.Problem;
 import io.github.xgif.VideoExporter.Saved;
 
 /** One save operation at a time, shared by the full form and the foreground paste sheet. */
@@ -39,68 +38,23 @@ abstract class SaveActivity extends Activity {
                 .setNegativeButton(R.string.cancel, (dialog, which) -> abort())
                 .setOnCancelListener(dialog -> abort()).show();
         progress.setCanceledOnTouchOutside(false);
-        pending = worker.submit(() -> {
-            boolean network = local == null;
-            File src = null, dst = null;
-            try {
-                MediaResolver.Item item = selected;
-                if (local == null && item == null) {
-                    List<MediaResolver.Item> items = MediaResolver.resolve(id);
-                    if (items.isEmpty()) throw new Problem(R.string.nofile);
-                    if (items.size() > 1) {
-                        finishJob(job, () -> select(id, items, format));
-                        return;
-                    }
-                    item = items.get(0);
-                }
-                VideoExporter.checkActive();
-                src = File.createTempFile("video-", local == null ? ".mp4" : ".tmp", getCacheDir());
-                if (local != null) {
-                    VideoExporter.importLocal(getContentResolver(), local, src);
-                } else {
-                    status(job, getString(R.string.downloading));
-                    MediaResolver.download(item.url, src);
-                }
-                network = false;
-                VideoExporter.checkActive();
-                if (format != Mode.MP4) {
-                    dst = File.createTempFile("export-", ".gif", getCacheDir());
-                    status(job, getString(R.string.encoding, 0));
-                    VideoExporter.encode(src, dst, format,
-                            percent -> status(job, percent < 0 ? getString(R.string.retry_decode)
-                                    : getString(R.string.encoding, percent)));
-                }
-                status(job, getString(R.string.writing));
-                Saved saved = VideoExporter.publish(getContentResolver(),
-                        dst == null ? src : dst, format == Mode.MP4);
-                finishJob(job, () -> success(saved));
-            } catch (Problem e) {
-                if (!network && local == null && src != null && format != Mode.MP4
-                        && (e.message == R.string.decode || e.message == R.string.output_large
-                        || e.message == R.string.too_long)) {
-                    File original = src;
-                    src = null;
-                    runOnUiThread(() -> {
-                        if (job != generation || isFinishing() || isDestroyed()) original.delete();
-                        else finishJob(job, () -> offerOriginal(original, e.message, e.detail));
-                    });
-                } else finishJob(job, () -> error(e.message));
-            } catch (MediaResolver.Failure e) {
-                finishJob(job, () -> error(switch (e.code) {
-                    case "UNAVAILABLE" -> R.string.unavailable;
-                    case "TOO_LARGE" -> R.string.too_large;
-                    case "RATE_LIMIT" -> R.string.limit;
-                    case "INVALID_LINK" -> R.string.invalid;
-                    default -> R.string.service;
-                }));
-            } catch (IOException | RuntimeException e) {
-                int message = network ? R.string.network : R.string.storage;
-                finishJob(job, () -> error(message));
-            } finally {
-                if (src != null) src.delete();
-                if (dst != null) dst.delete();
+        SaveJob save = new SaveJob(this);
+        pending = worker.submit(() -> save.run(id, selected, 0, local, format, new SaveJob.Events() {
+            public void progress(int message, int percent) {
+                status(job, message == R.string.encoding ? getString(message, percent) : getString(message));
             }
-        });
+            public void choose(List<MediaResolver.Item> items) {
+                finishJob(job, () -> select(id, items, format));
+            }
+            public void saved(Saved result) { finishJob(job, () -> success(result)); }
+            public void failed(int reason) { finishJob(job, () -> error(reason)); }
+            public void offer(File original, int reason, String detail) {
+                runOnUiThread(() -> {
+                    if (job != generation || isFinishing() || isDestroyed()) original.delete();
+                    else finishJob(job, () -> offerOriginal(original, reason, detail));
+                });
+            }
+        }));
     }
 
     // Keep a verified download only while the user decides. Never save a different

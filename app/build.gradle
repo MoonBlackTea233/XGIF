@@ -17,7 +17,7 @@ android {
         // Separate, locally signed experiment. Never merge its service into the standard APK.
         lab {
             applicationIdSuffix '.lab'
-            versionNameSuffix '.6'
+            versionNameSuffix '.7'
             signingConfig signingConfigs.debug
             debuggable false
         }
@@ -38,7 +38,7 @@ android {
 
 androidComponents {
     onVariants(selector().withBuildType("lab")) { variant ->
-        variant.outputs.each { it.versionCode.set(6) }
+        variant.outputs.each { it.versionCode.set(7) }
     }
 }
 

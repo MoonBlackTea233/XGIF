@@ -1,33 +1,42 @@
 package io.github.xgif;
 
+import android.content.ClipData;
 import android.os.SystemClock;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Single-use handoff from a confirmed copy operation to our own foreground window. */
 final class CopyRequest {
-    static final String EXTRA = "io.github.xgif.lab.COPY_REQUEST";
     static final long LIMIT = 4000;
-    private static CopyRequest next;
-    private static long counter;
-    final long id, elapsed, wall;
+    private static final Pattern VIDEO = Pattern.compile("/video/([1-9][0-9]?)/?$", Pattern.CASE_INSENSITIVE);
+    final long elapsed, wall;
     final VideoExporter.Mode mode;
 
     private CopyRequest(VideoExporter.Mode mode, long elapsed, long wall) {
-        this.id = ++counter;
         this.mode = mode;
         this.elapsed = elapsed;
         this.wall = wall;
     }
 
     static CopyRequest begin(VideoExporter.Mode mode) {
-        next = new CopyRequest(mode, SystemClock.elapsedRealtime(), System.currentTimeMillis());
-        return next;
+        return new CopyRequest(mode, SystemClock.elapsedRealtime(), System.currentTimeMillis());
     }
 
-    static CopyRequest take(long id) {
-        if (next == null || next.id != id) return null;
-        CopyRequest request = next;
-        next = null;
-        return request;
+    static String readLink(ClipData clip) {
+        if (clip == null || clip.getItemCount() != 1) return null;
+        ClipData.Item item = clip.getItemAt(0);
+        CharSequence text = item.getText();
+        if (text == null && item.getUri() != null && "https".equals(item.getUri().getScheme()))
+            text = item.getUri().toString();
+        if (text == null || text.length() > 16384) return null;
+        String value = text.toString().trim();
+        return value.isEmpty() ? null : value;
+    }
+
+    static int position(String url) {
+        if (post(url) == null) return 0;
+        Matcher m = VIDEO.matcher(url.split("[?#]", 2)[0]);
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
     }
 
     boolean inTime(long now) { return now >= elapsed && now - elapsed <= LIMIT; }

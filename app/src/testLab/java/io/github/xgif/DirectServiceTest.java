@@ -1,6 +1,16 @@
 package io.github.xgif;
 
 import android.app.Dialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.net.Uri;
+import android.provider.MediaStore;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import org.robolectric.util.ReflectionHelpers;
 import android.graphics.Rect;
 import android.view.MotionEvent;
 import android.content.Intent;
@@ -14,6 +24,7 @@ import android.widget.Button;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import org.junit.After;
 import org.junit.Before;
@@ -38,6 +49,40 @@ public class DirectServiceTest {
     public static class TestService extends DirectService {
         AccessibilityNodeInfo root, revealed;
         int taps;
+        volatile int downloads;
+        volatile String downloaded;
+        volatile String resolved;
+        CountDownLatch block;
+        final CountDownLatch entered = new CountDownLatch(1);
+        final CountDownLatch interrupted = new CountDownLatch(1);
+        @Override SaveJob createJob() {
+            return new SaveJob(this) {
+                @Override List<MediaResolver.Item> resolve(String id) throws IOException {
+                    resolved = id;
+                    return MediaResolver.parseResponse(id, """
+                            {"code":200,"status":{"id":"1234","media":{"all":[
+                             {"type":"photo"},
+                             {"type":"gif","url":"https://video.twimg.com/tweet_video/one.mp4"},
+                             {"type":"gif","url":"https://video.twimg.com/tweet_video/two.mp4"}
+                            ]}}}
+                            """);
+                }
+
+                @Override void download(String url, File file) throws IOException {
+                    downloads++;
+                    downloaded = url;
+                    entered.countDown();
+                    if (block != null) try {
+                        if (!block.await(8, TimeUnit.SECONDS)) throw new IOException();
+                    } catch (InterruptedException cancelled) {
+                        interrupted.countDown();
+                        throw new IOException(cancelled);
+                    }
+                    Files.copy(new File("src/lab/res/raw/loop.mp4").toPath(),
+                            file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                }
+            };
+        }
         @Override boolean tapPlayer(Rect verified) {
             assertTrue(verified.contains(195, 400));
             taps++;
@@ -109,7 +154,56 @@ public class DirectServiceTest {
         throw new AssertionError("Missing format button " + label);
     }
 
-    @Test public void formatClickIsOneShotAndLaunchesOnlyTheMatchingRequest() {
+    private SaveBanner reading() {
+        assertNull(nextIntent());
+        SaveBanner dialog = (SaveBanner) ShadowDialog.getLatestDialog();
+        assertTrue(dialog.isShowing());
+        assertEquals(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                dialog.getWindow().getAttributes().type);
+        return dialog;
+    }
+
+    private void completeSave(String link, int width) throws Exception {
+        SaveBanner receipt = reading();
+        var gallery = Robolectric.buildContentProvider(GalleryTest.Gallery.class).create("media").get();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        Uri row = Uri.withAppendedPath(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "23");
+        shadowOf(service.getContentResolver()).registerOutputStream(row, out);
+        ClipboardManager clipboard = service.getSystemService(ClipboardManager.class);
+        clipboard.setPrimaryClip(ClipData.newPlainText("", link));
+        ReflectionHelpers.callInstanceMethod(clipboard.getPrimaryClipDescription(), "setTimestamp",
+                ReflectionHelpers.ClassParameter.from(long.class, System.currentTimeMillis()));
+        receipt.onWindowFocusChanged(true);
+        advance(1);
+        assertFalse(receipt.isShowing());
+        assertEquals(1, LongPressSession.INSTANCE.links());
+        Dialog progress = ShadowDialog.getLatestDialog();
+        assertNotSame(receipt, progress);
+        assertTrue((progress.getWindow().getAttributes().flags
+                & WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE) != 0);
+        receipt.onWindowFocusChanged(true);
+        service.root = group(node("X", 100, false));
+        service.onTaskRemoved(new Intent(service, LabActivity.class));
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
+        while (LongPressSession.INSTANCE.note() == R.string.direct_ready && System.nanoTime() < deadline) {
+            Thread.sleep(15);
+            advance(20);
+        }
+        assertEquals(R.string.success, LongPressSession.INSTANCE.note());
+        assertFalse(progress.isShowing());
+        assertEquals(1, service.downloads);
+        assertNull(nextIntent());
+        assertTrue(gallery.published);
+        assertEquals("image/gif", gallery.inserted.getAsString(MediaStore.MediaColumns.MIME_TYPE));
+        assertEquals("Pictures/XGIF/", gallery.inserted.getAsString(MediaStore.MediaColumns.RELATIVE_PATH));
+        byte[] bytes = out.toByteArray();
+        assertTrue(bytes.length > 10000);
+        assertEquals("GIF89a", new String(bytes, 0, 6, java.nio.charset.StandardCharsets.US_ASCII));
+        assertEquals(width, (bytes[6] & 255) + ((bytes[7] & 255) << 8));
+        assertEquals(0x3b, bytes[bytes.length - 1]);
+    }
+
+    @Test public void formatClickSavesOnceWithoutLaunchingAnyActivity() throws Exception {
         Dialog sheet = menu();
         event("com.twitter.android");
         assertSame(sheet, ShadowDialog.getLatestDialog());
@@ -120,14 +214,131 @@ public class DirectServiceTest {
         advance(1000);
         assertEquals(List.of(AccessibilityNodeInfo.ACTION_CLICK), actions);
         assertFalse(sheet.isShowing());
-        Intent launch = nextIntent();
-        assertNotNull(launch);
-        assertEquals(PasteActivity.class.getName(), launch.getComponent().getClassName());
-        long id = launch.getLongExtra(CopyRequest.EXTRA, -1);
-        CopyRequest request = CopyRequest.take(id);
-        assertNotNull(request);
-        assertEquals(VideoExporter.Mode.SMALL, request.mode);
-        assertNull(CopyRequest.take(id));
+        String link = "https://video.twimg.com/tweet_video/direct-test.mp4";
+        completeSave(link, 360);
+        assertNull(service.resolved);
+        assertEquals(link, service.downloaded);
+    }
+
+    @Test public void stoppingRecognitionDiscardsThePendingClipboardRead() {
+        choice(menu(), R.string.gif).performClick();
+        advance(800);
+        SaveBanner receipt = reading();
+        service.pause();
+        assertFalse(receipt.isShowing());
+        receipt.onWindowFocusChanged(true);
+        advance(5500);
+        assertEquals(0, service.downloads);
+        assertEquals(0, LongPressSession.INSTANCE.links());
+        assertNull(nextIntent());
+    }
+
+    @Test public void ambiguousPostAsksInXAndCancelsWhenLeaving() throws Exception {
+        InlineSave save = new InlineSave(service);
+        try {
+            save.inX(true);
+            save.start("1234", null, 0, VideoExporter.Mode.GIF);
+            long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while (!save.asking() && System.nanoTime() < end) {
+                Thread.sleep(10);
+                advance(10);
+            }
+            assertTrue(save.asking());
+            Dialog chooser = ShadowDialog.getLatestDialog();
+            assertEquals(WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                    chooser.getWindow().getAttributes().type);
+            assertNull(nextIntent());
+            service.root.setPackageName("other.app");
+            advance(850);
+            assertFalse(chooser.isShowing());
+            assertFalse(save.busy());
+            assertEquals(0, service.downloads);
+        } finally { save.close(); }
+    }
+
+    @Test public void explicitPositionForANonGifCannotSaveADifferentItem() throws Exception {
+        service.root = group(node("X", 100, false));
+        InlineSave save = new InlineSave(service);
+        try {
+            save.inX(true);
+            save.start("1234", null, 1, VideoExporter.Mode.GIF);
+            long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while (save.busy() && System.nanoTime() < end) {
+                Thread.sleep(10);
+                advance(10);
+            }
+            assertEquals(R.string.nofile, LongPressSession.INSTANCE.note());
+            assertEquals(0, service.downloads);
+            assertNull(nextIntent());
+        } finally { save.close(); }
+    }
+
+    @Test public void progressCancelInterruptsTheWorkerAndDropsLateErrors() throws Exception {
+        InlineSave save = new InlineSave(service);
+        // Copy has completed. The original X menu is no longer on screen.
+        service.root = group(node("X", 100, false));
+        service.block = new CountDownLatch(1);
+        try {
+            save.inX(true);
+            save.start(null, MediaResolver.directGif("https://video.twimg.com/tweet_video/sample.mp4"),
+                    0, VideoExporter.Mode.MP4);
+            assertTrue(service.entered.await(5, TimeUnit.SECONDS));
+            Dialog progress = ShadowDialog.getLatestDialog();
+            progress.cancel();
+            advance(50);
+            assertTrue(service.interrupted.await(5, TimeUnit.SECONDS));
+            advance(500);
+            assertFalse(save.busy());
+            assertFalse(progress.isShowing());
+            assertEquals(R.string.direct_cancelled, LongPressSession.INSTANCE.note());
+            assertNull(nextIntent());
+        } finally {
+            service.block.countDown();
+            save.close();
+        }
+    }
+
+    @Test public void mp4FinishesEvenAfterLeavingXAndNeverDisplaysOverAnotherApp() throws Exception {
+        InlineSave save = new InlineSave(service);
+        service.block = new CountDownLatch(1);
+        try {
+            var gallery = Robolectric.buildContentProvider(GalleryTest.Gallery.class).create("media").get();
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            Uri row = Uri.withAppendedPath(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, "23");
+            shadowOf(service.getContentResolver()).registerOutputStream(row, out);
+            save.inX(true);
+            save.start(null, MediaResolver.directGif("https://video.twimg.com/tweet_video/sample.mp4"),
+                    0, VideoExporter.Mode.MP4);
+            assertTrue(service.entered.await(5, TimeUnit.SECONDS));
+            Dialog progress = ShadowDialog.getLatestDialog();
+            service.root.setPackageName("other.app");
+            save.inX(false);
+            assertFalse(progress.isShowing());
+            service.block.countDown();
+            long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while (save.busy() && System.nanoTime() < end) {
+                Thread.sleep(10);
+                advance(10);
+            }
+            assertEquals(R.string.success, LongPressSession.INSTANCE.note());
+            assertTrue(gallery.published);
+            assertArrayEquals(Files.readAllBytes(new File("src/lab/res/raw/loop.mp4").toPath()), out.toByteArray());
+            assertFalse(progress.isShowing());
+            assertNull(nextIntent());
+        } finally {
+            service.block.countDown();
+            save.close();
+        }
+    }
+
+    @Test public void switchingToAnotherAppBeforeCopyCompletesNeverReads() {
+        choice(menu(), R.string.gif).performClick();
+        advance(210);
+        service.root.setPackageName("other.app");
+        advance(900);
+        assertFalse(ShadowDialog.getLatestDialog().isShowing());
+        assertEquals(0, service.downloads);
+        assertEquals(0, LongPressSession.INSTANCE.links());
         assertNull(nextIntent());
     }
 
@@ -193,7 +404,7 @@ public class DirectServiceTest {
         service.root = root;
         advance(600);
         assertEquals(List.of(AccessibilityNodeInfo.ACTION_CLICK), actions);
-        assertNotNull(nextIntent());
+        reading();
     }
 
     @Test public void onlyLabelWithoutMenuProducesDiagnosticWithoutAction() {
@@ -295,7 +506,7 @@ public class DirectServiceTest {
         assertSame(service, DirectService.current());
     }
 
-    @Test public void holdImageInViewerOpensShareThenCopiesOnceAfterChoice() {
+    @Test public void holdImageInViewerOpensShareThenCopiesOnceAfterChoice() throws Exception {
         AccessibilityNodeInfo share = ShareMenuTest.icon("分享", 330, 730);
         service.root = group(ShareMenuTest.icon("返回", 10, 40), ShareMenuTest.media(), share);
         AccessibilityNodeInfo link = node("复制链接", 620, true);
@@ -318,10 +529,9 @@ public class DirectServiceTest {
         choice(ShadowDialog.getLatestDialog(), R.string.gif).performClick();
         advance(1000);
         assertEquals(List.of("share", "copy"), taps);
-        Intent launch = nextIntent();
-        assertNotNull(launch);
-        assertEquals(VideoExporter.Mode.GIF, CopyRequest.take(
-                launch.getLongExtra(CopyRequest.EXTRA, -1)).mode);
+        completeSave("https://x.com/test/status/1234/video/3?s=20", 384);
+        assertEquals("1234", service.resolved);
+        assertEquals("https://video.twimg.com/tweet_video/two.mp4", service.downloaded);
     }
 
     @Test public void neverChoosesAnythingInSystemShareSheet() {
@@ -372,7 +582,7 @@ public class DirectServiceTest {
         choice(ShadowDialog.getLatestDialog(), R.string.small).performClick();
         advance(1500);
         assertEquals(1, service.taps);
-        assertNotNull(nextIntent());
+        reading();
     }
 
     @Test public void staleMediaTargetIsRemovedAndCannotTapOtherApps() {

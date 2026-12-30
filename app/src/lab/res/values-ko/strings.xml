@@ -3,13 +3,13 @@
     <string name="ball_off">XGIF 일시 정지됨. 누르면 다시 시작, 드래그하면 이동합니다.</string>
     <string name="direct_label">GIF 링크 복사 버튼을 정확히 확인할 수 없어 누르지 않았습니다.</string>
     <string name="direct_links">링크 획득</string>
-    <string name="direct_ready">링크를 받았습니다. 저장 창에서 결과를 확인하세요.</string>
+    <string name="direct_ready">링크를 가져왔습니다. 백그라운드에서 저장 중…</string>
     <string name="direct_armed">플로팅 버튼을 켜면 X에서 사용할 수 있습니다. 언제든지 일시 정지할 수 있습니다.</string>
     <string name="direct_notice">형식을 선택하면 클립보드를 GIF 링크로 덮어쓰고 갤러리에 저장합니다. 게시물 ID는 FxTwitter에 전송합니다.</string>
     <string name="direct_seen">게시물의 GIF 또는 전체 화면 표시 영역을 길게 누르세요.</string>
     <string name="direct_changed">X 메뉴가 바뀌어 복사하지 않았습니다. GIF를 다시 길게 누르세요.</string>
     <string name="direct_click_error">X에서 복사하지 못해 저장되지 않았습니다.</string>
-    <string name="direct_launch">복사를 요청했습니다. 저장 창이 열리지 않으면 시스템 설정을 확인하세요.</string>
+    <string name="direct_launch">방금 복사한 X 링크를 읽는 중…</string>
     <string name="direct_stale">새 링크를 제때 받지 못했습니다. 이전 내용은 무시했습니다.</string>
     <string name="direct_bad">지원하는 X 링크가 아닙니다. 전송한 내용이 없습니다.</string>
     <string name="float_paused">일시 정지 중입니다. X의 회색 버튼을 누르면 다시 시작합니다.</string>
@@ -77,4 +77,7 @@
     <string name="background_note">XGIF를 닫아도 기능은 유지됩니다. 버튼은 X 안에서만 보입니다. 최근 앱 정리 후 사라진다면 자동 시작, 백그라운드 활동과 배터리 제한을 확인하세요. 일부 기기에서는 최근 앱에 고정할 수 있습니다. 시스템이 접근성을 끈 경우 직접 다시 켜세요.</string>
     <string name="sheet_save">GIF 저장</string>
     <string name="sheet_direct">형식을 선택해 갤러리에 저장하세요.</string>
+    <string name="direct_focus">링크를 읽지 못했습니다. 다시 길게 누르거나 붙여넣기를 사용하세요.</string>
+    <string name="direct_cancelled">저장을 취소했습니다.</string>
+    <string name="direct_busy">저장 중입니다. 잠시 기다려 주세요.</string>
 </resources>

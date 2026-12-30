@@ -24,7 +24,7 @@ For a shortcut, tap **Add Quick Settings tile** on the **Paste** tab. Next time,
 
 ## Optional long-press menu in X
 
-**Hold in X** tries to copy the link and open the XGIF save window for you. This depends on your phone and X version. **If the link was copied but the download never started, open XGIF and follow steps 2–4 above.** If a download is already running, wait for it to finish without pasting again.
+In the published Alpha 6, **Hold in X** attempts to copy the link and open the XGIF save window. The Alpha 7 test build reads the fresh link in a short-lived, visible overlay and saves in the background while you browse X. Tap × on the progress bar to cancel. This depends on your phone and X version. **If the link was copied but the download never started, open XGIF and follow steps 2–4 above.** If a download is already running, wait for it to finish without pasting again.
 
 1. Open **Hold in X** and tap **Enable in Accessibility**. Review the disclosure and turn on **XGIF · Hold GIFs in X** in Android settings.
 2. Return to XGIF, tap **Enable ball and saving**, then **Open X**.

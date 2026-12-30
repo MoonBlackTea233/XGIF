@@ -3,13 +3,13 @@
     <string name="ball_off">XGIF en pausa. Toca para reanudar o arrastra para mover.</string>
     <string name="direct_label">No se pudo identificar un único botón para copiar el enlace del GIF. No se pulsó nada.</string>
     <string name="direct_links">Enlaces</string>
-    <string name="direct_ready">Enlace recibido. Consulta el resultado en la ventana de guardado.</string>
+    <string name="direct_ready">Enlace recibido. Guardando en segundo plano…</string>
     <string name="direct_armed">Activa el botón flotante para usar XGIF en X. Puedes pausarlo cuando quieras.</string>
     <string name="direct_notice">Al elegir el formato se reemplaza el portapapeles con el enlace y se guarda el GIF. El ID se envía a FxTwitter.</string>
     <string name="direct_seen">Mantén pulsado el GIF o la zona marcada a pantalla completa.</string>
     <string name="direct_changed">El menú cambió. No se copió nada. Mantén pulsado el GIF de nuevo.</string>
     <string name="direct_click_error">X no aceptó la copia. No se guardó nada.</string>
-    <string name="direct_launch">Copia solicitada. Si la ventana no se abre, Android podría haberla bloqueado.</string>
+    <string name="direct_launch">Leyendo el enlace de X…</string>
     <string name="direct_stale">No se recibió un enlace nuevo a tiempo. Se ignoró el anterior.</string>
     <string name="direct_bad">El contenido no es un enlace compatible. No se envió nada.</string>
     <string name="float_paused">En pausa. Toca el botón gris en X para reanudar.</string>
@@ -77,4 +77,7 @@
     <string name="background_note">Cerrar XGIF no detiene el guardado. El botón solo aparece en X. Si desaparece al limpiar las aplicaciones recientes, revisa el inicio automático, la actividad en segundo plano y la batería. Algunos teléfonos permiten fijar XGIF en Recientes. Si el sistema desactivó la accesibilidad, vuelve a activarla.</string>
     <string name="sheet_save">Guardar GIF</string>
     <string name="sheet_direct">Elige un formato para guardar en la galería.</string>
+    <string name="direct_focus">No se pudo leer el enlace. Mantén pulsado el GIF otra vez o usa Pegar.</string>
+    <string name="direct_cancelled">Guardado cancelado.</string>
+    <string name="direct_busy">Espera a que termine el guardado actual.</string>
 </resources>

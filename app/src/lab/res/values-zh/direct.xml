@@ -1,13 +1,16 @@
 <resources>
     <string name="direct_label">看到了「复制 GIF 链接」，但无法确认唯一可点击的菜单项，未执行操作。</string>
     <string name="direct_links">取得链接</string>
-    <string name="direct_ready">已取得动图链接，保存结果请看保存窗口。</string>
+    <string name="direct_ready">已取得链接，正在后台保存…</string>
     <string name="direct_armed">开启后会在 X 中持续显示悬浮球，随时可暂停。</string>
     <string name="direct_notice">选好格式后，将自动复制 GIF 链接并保存到相册。原剪贴板内容会被覆盖。帖子编号会发给 FxTwitter 查询。</string>
     <string name="direct_seen">请长按帖子内的 GIF，或在全屏标记内长按画面。</string>
     <string name="direct_changed">X 菜单已变化，没有执行复制。请重新长按动图。</string>
     <string name="direct_click_error">X 未响应「复制 GIF 链接」，没有保存。</string>
-    <string name="direct_launch">已请求复制。如果没有弹出保存窗口，可能是系统拦截了窗口。</string>
+    <string name="direct_launch">正在读取刚复制的 X 链接…</string>
     <string name="direct_stale">未能及时取得新链接，已忽略原剪贴板内容。请再长按一次。</string>
     <string name="direct_bad">取得的新内容不是支持的 X 帖子或动图链接，未发起网络请求。</string>
+    <string name="direct_focus">未能读取链接。请重新长按，或使用「粘贴保存」。</string>
+    <string name="direct_cancelled">已取消保存。</string>
+    <string name="direct_busy">正在保存上一张动图，请稍候。</string>
 </resources>

@@ -41,7 +41,8 @@ public class DirectService extends AccessibilityService {
     private long nextScan, waitingForXUntil, inspectUntil;
     private Dialog sheet;
     private FloatingBall ball;
-    private CopyRequest pending;
+    private SaveBanner reading;
+    private final InlineSave saving = new InlineSave(this);
     private MediaHold hold;
     private Viewer viewer;
     private Resources translated;
@@ -104,6 +105,22 @@ public class DirectService extends AccessibilityService {
             return matches(root) && now() - seen < 30_000 && ShareMenu.sameMedia(root, area);
         }
     }
+
+    SaveJob createJob() { return new SaveJob(this); }
+
+    boolean canPrompt() {
+        if (!active() || sheet != null || copying) return false;
+        AccessibilityNodeInfo current = root();
+        return current != null && X.equals(current.getPackageName());
+    }
+
+    boolean leftX() {
+        AccessibilityNodeInfo current = root();
+        return current != null && !X.equals(current.getPackageName())
+                && !getPackageName().equals(current.getPackageName());
+    }
+
+    void resumeAfterSave() { schedule(180); }
 
     MediaHold mediaHold() { return hold; }
 
@@ -260,7 +277,7 @@ public class DirectService extends AccessibilityService {
     }
 
     private void schedule(long delay) {
-        if (busy || copying || sheet != null || !available()) return;
+        if (busy || copying || sheet != null || saving.asking() || !available()) return;
         long at = SystemClock.uptimeMillis() + delay;
         if (nextScan != 0 && nextScan <= at) return;
         nextScan = at;
@@ -296,9 +313,10 @@ public class DirectService extends AccessibilityService {
         if (!available()) {
             hideMedia();
             ball.hide();
+            saving.inX(false);
             return;
         }
-        if (busy || copying || sheet != null) return;
+        if (busy || copying || sheet != null || saving.asking()) return;
         Viewer previous = viewer;
         boolean nativeHold = longClick;
         longClick = false;
@@ -327,6 +345,8 @@ public class DirectService extends AccessibilityService {
                     schedule(150);
                     return;
                 }
+                if (saving.asking()) return;
+                saving.inX(active() && inX);
                 if (!available() || !inX) {
                     hideMedia();
                     ball.hide();
@@ -358,6 +378,11 @@ public class DirectService extends AccessibilityService {
 
     private void present(AccessibilityNodeInfo target, Route route, Viewer hit) {
         hideMedia();
+        if (saving.busy()) {
+            Toast.makeText(this, getString(R.string.direct_busy), Toast.LENGTH_SHORT).show();
+            schedule(600);
+            return;
+        }
         session.detected();
         try {
             int notice = route == Route.GIF ? R.string.direct_notice : R.string.float_notice;
@@ -452,33 +477,59 @@ public class DirectService extends AccessibilityService {
     }
 
     private void copy(AccessibilityNodeInfo target, VideoExporter.Mode mode) {
-        pending = CopyRequest.begin(mode);
+        CopyRequest request = CopyRequest.begin(mode);
         if (!click(target)) {
             fail(R.string.direct_click_error);
             return;
         }
-        main.postDelayed(this::openSave, 180);
+        // Allow X to dismiss its native menu and write the new link. Never start
+        // another task: only the short, visible receipt banner can read the clipboard.
+        main.postDelayed(() -> receive(request, 3), 150);
     }
 
-    private void openSave() {
-        if (!active() || pending == null || !pending.inTime(now())) {
-            discard();
-            return;
-        }
-        try {
-            session.note(R.string.direct_launch);
-            startActivity(new Intent(this, PasteActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
-                            | Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                    .putExtra(CopyRequest.EXTRA, pending.id));
-            long id = pending.id;
-            main.postDelayed(() -> CopyRequest.take(id), CopyRequest.LIMIT);
-            pending = null;
-            copying = false;
-            schedule(500);
-        } catch (RuntimeException blocked) {
-            fail(R.string.direct_launch);
-        }
+    private void receive(CopyRequest request, int retries) {
+        if (!active() || !copying) { discard(); return; }
+        int ticket = generation;
+        inspect(() -> {
+            if (ticket != generation) return;
+            AccessibilityNodeInfo current = root();
+            boolean inX = current != null && X.equals(current.getPackageName());
+            main.post(() -> {
+                if (ticket != generation || !copying) return;
+                if (!active()) { discard(); return; }
+                if (!inX && retries > 0 && (current == null
+                        || getPackageName().equals(current.getPackageName())
+                        || "com.android.systemui".equals(current.getPackageName()))) {
+                    main.postDelayed(() -> receive(request, retries - 1), 100);
+                    return;
+                }
+                if (!inX || !request.inTime(now())) { fail(R.string.direct_stale); return; }
+                try {
+                    session.note(R.string.direct_launch);
+                    SaveBanner window = new SaveBanner(this, request, () -> {
+                        if (ticket == generation && copying) fail(R.string.direct_cancelled);
+                    });
+                    reading = window;
+                    window.awaitLink(new SaveBanner.Result() {
+                        public void received(String id, MediaResolver.Item item, int position) {
+                            if (ticket != generation || window != reading) return;
+                            discard();
+                            if (!active()) return;
+                            session.linked();
+                            saving.inX(true);
+                            saving.start(id, item, position, request.mode);
+                            inspectUntil = now() + 1500;
+                            schedule(200);
+                        }
+                        public void rejected(int reason) {
+                            if (ticket == generation && window == reading) fail(reason);
+                        }
+                    });
+                } catch (RuntimeException unavailable) {
+                    fail(R.string.lab_window_error);
+                }
+            });
+        });
     }
 
     private void fail(int message) {
@@ -489,8 +540,8 @@ public class DirectService extends AccessibilityService {
     }
 
     private void discard() {
-        if (pending != null) CopyRequest.take(pending.id);
-        pending = null;
+        if (reading != null) reading.dismiss();
+        reading = null;
         copying = false;
     }
 
@@ -500,6 +551,7 @@ public class DirectService extends AccessibilityService {
 
     private void clear() {
         generation++;
+        saving.inX(false);
         main.removeCallbacksAndMessages(null);
         hideMedia();
         busy = latched = longClick = false;
@@ -533,6 +585,7 @@ public class DirectService extends AccessibilityService {
     }
     @Override public void onDestroy() {
         disconnect();
+        saving.close();
         reader.shutdownNow();
         super.onDestroy();
     }

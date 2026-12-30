@@ -23,13 +23,25 @@
 
 ## 可选的长按直存
 
-开启后，XGIF 会尝试在 X 上方显示格式菜单，选好格式后再复制链接并启动保存。实际效果取决于 X 版本和手机系统。**只看到链接已复制，没看到保存进度时，请回到「粘贴保存」，按上面第 2 至 5 步完成保存。** 如果保存窗口已开始下载，等待结果即可，无需重复粘贴。
+### Alpha 7 测试版
+
+在 X 里长按 GIF → 在 XGIF 弹出的菜单里选「高清 GIF」或「轻量 GIF」→ 继续浏览，等待「已保存到相册」。全程无需打开 XGIF 的粘贴页。手动点 X 自己的「复制 GIF 链接」只会复制链接，此时仍要按页首流程粘贴。
+
+选格式后，XGIF 会请求 X 复制链接并覆盖剪贴板。画面上方会短暂出现读取提示。只有浮层获得输入焦点并确认链接是刚复制的，才会交给后台下载。进度条不会占用键盘焦点。点 × 可取消任务。悬浮球只暂停或恢复识别。离开 X 后进度条会隐藏，已接收的任务会继续处理，系统若结束服务则可能中断。
+
+<img src="inline-zh.png" width="336" alt="XGIF 正在转换 GIF，右侧可取消">
+
+同一时间只保存一份文件。同帖含多张动图时，如果链接指明了媒体位置且能核对原帖顺序，直接保存该动图。否则在 X 上方选一张。链接或转换失败时请留意提示，转换失败时可自行选择是否保留原始 MP4。
+
+### 开启方法
+
+开启后，XGIF 会尝试在 X 上方显示格式菜单，选好格式后再复制链接并启动保存。实际效果取决于 X 版本和手机系统。**只看到链接已复制，没看到保存进度时，请回到「粘贴保存」，按上面第 2 至 5 步完成保存。** 如果已开始下载，等待结果即可，无需重复粘贴。
 
 1. 打开「XGIF」的「长按直存」。若显示「等待开启」，点「开启直存服务」，查看权限说明后在系统无障碍设置中启用「XGIF · 画面长按」。
 2. 回到 XGIF，点「开启悬浮球和直存」，再点「打开 X」。首页的「语言」可在九种界面语言和跟随系统之间切换。
 3. **帖子正文**　长按 GIF。XGIF 识别到 X 原生动图菜单后，会在上方显示保存选项。
 4. **全屏播放**　进入全屏，看到「XGIF · 长按保存」和四个角标后，直接在标记内的 GIF 画面上按住约半秒。若尚未出现标记，先轻点画面显示播放器控件。长按悬浮球没有保存操作。
-5. 选择高清 GIF、轻量 GIF 或原始 MP4。复制链接会**覆盖原剪贴板内容**。若前台窗口成功读取新链接，XGIF 会开始保存。若同帖有多张动图，还需选择目标。取消或忽略弹窗不会自动复制。
+5. 选择高清 GIF、轻量 GIF 或原始 MP4。复制链接会**覆盖原剪贴板内容**。若前台窗口成功读取新链接，XGIF 会开始保存。如提示选择目标，点选要保存的那一张。取消或忽略弹窗不会自动复制。
 
 <img src="hold-zh.png" width="392" alt="全屏长按区示意，角标内按住半秒">
 
@@ -68,7 +80,7 @@ GIF 写入 `Pictures/XGIF`，原始视频写入 `Movies/XGIF`。支持 32 MiB �
 | 全屏未弹出选项 | 确认紫色开关已开启。轻点画面显示返回和分享等控件，等待角标再长按 GIF。无法识别当前 X 的全屏控件时不会显示长按区。若系统分享面板替代了 X 菜单，请手动分享至 XGIF。 |
 | 识别菜单有计数，弹出选项为 0 | 检查下方是否有窗口创建失败提示。 |
 | 弹出选项有计数，取得链接为 0 | 确认已选格式。查看提示，区分菜单变化、没有可用的复制选项、前台窗口受限、剪贴板过期或链接格式不支持。 |
-| 取得链接有计数 | 已交给下载器。下载、转换和写入相册结果以保存窗口为准。 |
+| 取得链接有计数 | 已交给下载器。等到「已保存到相册」才算成功。若失败，在「长按直存」页查看最近一次提示。 |
 
 如三种解码均失败，提示末尾的 R、J、C 依次对应系统取帧、JCodec、MediaCodec，数字为已取样帧数。反馈时请附上手机系统、X 版本、使用场景、三个计数和错误提示。无需发送账号或剪贴板内容。粘贴保存、控制中心快捷设置及预览保存仍可独立使用，无需无障碍权限。
 
@@ -76,7 +88,7 @@ GIF 写入 `Pictures/XGIF`，原始视频写入 `Movies/XGIF`。支持 32 MiB �
 
 - 此服务有读取屏幕控件和执行操作的能力。只订阅 `com.twitter.android` 的界面和长按事件，核对前台包名，按需在本机检查 X 控件。暂停时只检查包名以控制球的显隐。不会截图、录屏、上传或记录界面文字。
 - 保存菜单使用 Android [无障碍浮层](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#TYPE_ACCESSIBILITY_OVERLAY)。长按区会在本机处理区内触摸，轻点时程序会通过无障碍服务在经过检查的播放器中央[执行一次轻点](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#dispatchGesture(android.accessibilityservice.GestureDescription,%20android.accessibilityservice.AccessibilityService.GestureResultCallback,%20android.os.Handler))。选择格式后，程序复查原窗口和目标控件。若控件刚隐藏，会尝试点一次播放器恢复控件，再通过 X 的分享菜单复制链接。不能确认时停止。不点击联系人、其他应用和系统分享目标。
-- 服务不监听剪贴板。选格式后的前台保存窗口根据[复制时间](https://developer.android.com/reference/android/content/ClipDescription#getTimestamp())检查新链接，等待最多 4 秒。时间戳无法证明写入来源，请勿同时复制其他链接。支持单条 HTTPS 的 X 或 Twitter 帖子链接、指定的 `video.twimg.com/tweet_video/…mp4` 直链。
+- 服务不监听剪贴板。选格式后，XGIF 在[获得输入焦点](https://developer.android.com/reference/android/content/ClipboardManager#getPrimaryClip())的短暂浮层中根据[复制时间](https://developer.android.com/reference/android/content/ClipDescription#getTimestamp())检查新链接，等待最多 4 秒。时间戳无法证明写入来源，请勿同时复制其他链接。支持单条 HTTPS 的 X 或 Twitter 帖子链接、指定的 `video.twimg.com/tweet_video/…mp4` 直链。
 - 帖子链接只提交帖子编号给第三方 [FxTwitter](https://github.com/FxEmbed/FxEmbed)，直链跳过查询。媒体从 `video.twimg.com` 下载，在本机转换。请仅保存有权使用的公开内容。
 
 ## 构建
