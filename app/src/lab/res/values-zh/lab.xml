@@ -1,0 +1,36 @@
+<resources>
+    <string name="lab_name">XGIF</string>
+    <string name="lab_service">XGIF · 画面长按</string>
+    <string name="lab_disclosure">此无障碍服务可读取 X 界面控件和执行点按。开启后只在本机识别 X，在全屏播放器中央显示长按区。区内轻点会点一次播放器以切换控件，长按弹出保存选项。请从标记外开始滑动。\n\n选择格式后，如控件已隐藏，服务会轻点一次播放器显示控件，再通过 X 的分享菜单复制链接，或点击「复制 GIF 链接」。这会覆盖剪贴板。XGIF 在前台读取新链接，向 FxTwitter 查询帖子编号，从 video.twimg.com 下载媒体。不截图，不录屏。\n\n轻点悬浮球可暂停，暂停时只检查前台应用包名。开关状态会保留。随时可隐藏球或在系统设置中关闭服务。</string>
+    <string name="lab_window_error">已识别动图菜单，但系统未能显示保存选项。</string>
+    <string name="lab_ordinary">常规保存</string>
+    <string name="lab_test">长按直存</string>
+    <string name="lab_preview">预览保存</string>
+    <string name="lab_ask">前往设置</string>
+    <string name="lab_cannot">无法打开设置，可以使用「预览保存」。</string>
+    <string name="lab_missing">请手动打开官方 X 应用。</string>
+    <string name="lab_waiting">等待开启</string>
+    <string name="lab_ready">服务已连接</string>
+    <string name="lab_finished">已暂停直存</string>
+    <string name="lab_running">长按直存已开启</string>
+    <string name="lab_action">开启直存服务</string>
+    <string name="lab_start">开启悬浮球和直存</string>
+    <string name="lab_stop">暂停直存</string>
+    <string name="lab_open">打开 X</string>
+    <string name="lab_count">识别菜单</string>
+    <string name="lab_popup">弹出选项</string>
+    <string name="lab_first">请在无障碍设置中启用「XGIF · 画面长按」，返回这里开启悬浮球和直存。</string>
+    <string name="lab_note">帖子和全屏都长按 GIF。全屏时在「长按保存」标记内按住半秒。滑动请从标记外开始。轻点悬浮球可暂停或恢复。\n\n服务会识别 X 控件并可轻点播放器。选择格式后会复制链接并覆盖剪贴板，帖子编号将发给 FxTwitter。</string>
+    <string name="lab_active">打开 X，直接长按动图。全屏时请在 XGIF 标记的画面内长按。</string>
+    <string name="lab_detected">已识别动图。重试时请先收起菜单，再次长按画面。</string>
+    <string name="lab_preview_hint">长按正在播放的画面，选择格式即可保存到相册。</string>
+    <string name="lab_sample">播放内置示例</string>
+    <string name="lab_load">载入公开动图</string>
+    <string name="lab_current">帖子 %1$s · 动图 %2$d</string>
+    <string name="lab_demo">内置示例 · 离线</string>
+    <string name="lab_empty">点击下方按钮载入动图</string>
+    <string name="lab_lookup">载入时会将帖子编号发给 FxTwitter 查询。预览保存无需无障碍权限。</string>
+    <string name="lab_tap">请长按画面打开保存菜单。</string>
+    <string name="lab_fallback">先试离线长按</string>
+    <string name="lab_busy">正在准备预览…</string>
+</resources>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-xgif-demo>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XGIF · 长按体验</title>
+<style>
+* { box-sizing: border-box }
+body { font: 16px/1.55 system-ui, sans-serif; color: #24243d; margin: 0; background: #f6f7fb }
+main { margin: 7vh auto; padding: 0 20px; max-width: 478px }
+header { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 22px }
+header svg { width: 36px }
+header small { font-size: 13px; background: #e8e5ff; color: #4639c8; padding: 4px 10px; border-radius: 99px; margin-left:auto }
+h1 { font-size: clamp(24px,6vw,31px); margin: 30px 0 5px }
+p,footer { margin: 0; color: #606379; font-size: 15px }
+article { border: 1px solid #e0e2f0; border-radius: 25px; background: white; padding: 16px; margin: 22px 0 12px; box-shadow: 0 8px 30px #25246107 }
+article p { display: flex; align-items: center; gap: 9px; margin: 2px 0 14px; font-size: 14px }
+strong { color: #25253d }
+a { text-decoration: none; color:inherit; pointer-events:none }
+#picture { position:relative; border-radius:16px; overflow:hidden; background:#a69ff7; cursor: pointer; user-select:none; -webkit-touch-callout:none; touch-action:pan-y }
+#picture svg { width:100%; display:block }
+#picture span { position:absolute; left:12px; bottom:12px; border-radius:6px; padding:2px 8px; background:#171631c9; color:white; font-size:13px; letter-spacing: .3px; font-weight:650 }
+#cloud { animation: drift 7s ease-in-out infinite alternate }
+#sun { animation: drift 4s ease-in-out infinite alternate-reverse }
+@keyframes drift { from { transform:translate(-15px,0px) } to { transform:translate(12px,12px) } }
+@media(prefers-reduced-motion:reduce){ #cloud, #sun {animation:none} }
+output { display:block; margin: 14px 0 0; font-size:15px; font-weight:550; color:#473ace; text-align:center }
+footer { font-size:13px; text-align:center; padding:6px 0 }
+</style>
+<main>
+<header>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#5445df"/><path d="M24 12V29M17 22L24 29L31 22M11 27V31Q11 36 16 36H32Q37 36 37 31V27" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path fill="#dbff76" d="M35 7Q36 12 41 13Q36 14 35 19Q34 14 29 13Q34 12 35 7Z"/></svg>
+XGIF <small>离线体验</small></header>
+<h1>长按动图，选择保存格式</h1>
+<p>用手指或鼠标左键按住下方画面约半秒。</p>
+<article>
+<p><strong>XGIF</strong> · 演示帖 <a tabindex="-1" href="https://x.com/i/status/123"><time>刚刚</time></a></p>
+<div id="picture" data-testid="videoPlayer">
+<svg viewBox="0 0 400 290" aria-label="落日与群山">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8177ee"/><stop offset="1" stop-color="#ffdec4"/></linearGradient></defs>
+<path d="M0 0H400V290H0Z" fill="url(#sky)"/>
+<circle id="sun" cx="270" cy="112" r="53" fill="#ffda83"/>
+<g id="cloud" fill="#fcf8ff" opacity=".85">
+<path d="M63 89a15 15 0 0 1 15-15a25 25 0 0 1 49-4a20 20 0 0 1 25 19Z"/>
+<path d="M279 148a17 17 0 0 1 20-16a25 25 0 0 1 47 0a19 19 0 0 1 23 16Z"/></g>
+<path fill="#6e65d2" d="M0 197L92 122Q106 111 119 126L290 290H0Z"/>
+<path fill="#4235ac" d="M0 261L97 193L138 206L187 161Q201 145 216 159L312 232L400 162V290H0Z"/>
+<path fill="#282068" d="M0 210Q62 179 162 230T400 200V290H0Z"/>
+<path fill="#d8fb83" d="M308 219Q258 205 216 232Q281 243 221 260L147 290H218Q354 254 250 232Z"/>
+</svg><span>GIF</span></div>
+<output aria-live="polite">等待长按</output>
+</article>
+<footer>使用真实的脚本菜单。此演示不会联网、打开应用或保存文件。</footer>
+</main>
+<script src="xgif.user.js"></script>
+<script>
+document.addEventListener('xgif-preview', event => {
+  const formats = { gif:'高清 GIF', small:'轻量 GIF', mp4:'原始 MP4' };
+  document.querySelector('output').textContent = '已选 ' + formats[event.detail] + ' · 实际使用时将在应用内确认';
+});
+</script>
+</html>

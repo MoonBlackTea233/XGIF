@@ -1,0 +1,5 @@
+<resources>
+    <string name="hold_here">长按保存</string>
+    <string name="hold_error">无法显示长按区，请检查无障碍服务状态。</string>
+    <string name="preview_failed">系统播放器无法预览这段视频。仍可尝试转为 GIF 或保存原始视频。</string>
+</resources>

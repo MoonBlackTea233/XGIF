@@ -1,0 +1,13 @@
+<resources>
+    <string name="direct_label">Found “Copy GIF link” but could not verify a unique clickable menu item. Nothing was clicked.</string>
+    <string name="direct_links">Links read</string>
+    <string name="direct_ready">Link received. Check the save window for the result.</string>
+    <string name="direct_armed">Enable the ball for ongoing use in X. You can pause it at any time.</string>
+    <string name="direct_notice">Choosing a format copies the GIF link, replacing your clipboard, then saves to your gallery. Post IDs go to FxTwitter.</string>
+    <string name="direct_seen">Hold a GIF in a post or the marked image in full screen.</string>
+    <string name="direct_changed">X menu changed. Nothing copied. Hold the GIF again.</string>
+    <string name="direct_click_error">X did not accept the copy action. Nothing saved.</string>
+    <string name="direct_launch">Copy requested. If the save window did not open, Android may have blocked it.</string>
+    <string name="direct_stale">No new link was received in time. The previous clipboard item was ignored.</string>
+    <string name="direct_bad">The new clipboard item is not a supported X post or GIF link. Nothing sent.</string>
+</resources>

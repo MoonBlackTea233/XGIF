@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.xgif'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.xgif'
+        minSdk 29
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0-alpha'
+        testInstrumentationRunner 'io.github.xgif.LongPressProbe'
+    }
+    buildTypes {
+        // Separate, locally signed experiment. Never merge its service into the standard APK.
+        lab {
+            applicationIdSuffix '.lab'
+            versionNameSuffix '.6'
+            signingConfig signingConfigs.debug
+            debuggable false
+        }
+    }
+    compileOptions {
+        encoding 'UTF-8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+    }
+    sourceSets.test.java {
+        srcDir '../tools/tests'
+        exclude 'GifEncoderTest.java' // JDK ImageIO round trip runs separately.
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("lab")) { variant ->
+        variant.outputs.each { it.versionCode.set(6) }
+    }
+}
+
+dependencies {
+    implementation 'org.jcodec:jcodec:0.2.5'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+}

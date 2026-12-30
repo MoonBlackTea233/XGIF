@@ -1,0 +1,5 @@
+<resources>
+    <string name="hold_here">Hold to save</string>
+    <string name="hold_error">Could not place the press area. Check accessibility access.</string>
+    <string name="preview_failed">The system player could not open the preview. You can still try GIF conversion or save the video.</string>
+</resources>

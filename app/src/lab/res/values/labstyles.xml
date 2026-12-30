@@ -1,0 +1,36 @@
+<resources>
+    <style name="PasteTheme" parent="AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="LabPrimary" parent="Action">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:background">@drawable/primary</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+    <style name="LabCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:background">@drawable/card</item>
+        <item name="android:layout_marginTop">18dp</item>
+        <item name="android:padding">18dp</item>
+    </style>
+    <style name="LabCaption" parent="Caption">
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+    <style name="LabCount" parent="Label">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">#493BCE</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="float_paused">Paused. Tap the gray ball in X to resume.</string>
+    <string name="float_remove">Hide ball and stop detection</string>
+    <string name="float_error">Could not show the floating ball. Check the XGIF accessibility service.</string>
+    <string name="float_missing">The viewer could not be verified. Show the controls and hold the GIF within the marks again.</string>
+    <string name="float_notice">Choosing a format may reveal the controls, then use Share to copy the post link, replacing your clipboard. Post IDs go to FxTwitter.</string>
+    <string name="float_share_error">Could not identify Copy link in X. You can share the post to XGIF manually.</string>
+</resources>

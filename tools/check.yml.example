@@ -1,0 +1,27 @@
+name: Check XGIF
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check long press gestures
+        run: node --test tools/tests/longpress.test.cjs
+      - name: Round trip GIFs with ImageIO
+        run: |
+          javac -encoding UTF-8 -d build/verify app/src/main/java/io/github/xgif/GifEncoder.java tools/tests/GifEncoderTest.java
+          java -cp build/verify GifEncoderTest
+      - name: Install Android SDK components
+        run: "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager 'platforms;android-36' 'build-tools;35.0.0'"
+      - name: Build and test
+        run: bash ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleLab :app:testLabUnitTest

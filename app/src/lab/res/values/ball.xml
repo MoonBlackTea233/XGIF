@@ -1,0 +1,4 @@
+<resources>
+    <string name="ball_on">XGIF on. Tap to pause. Drag to move.</string>
+    <string name="ball_off">XGIF paused. Tap to resume. Drag to move.</string>
+</resources>

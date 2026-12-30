@@ -1,0 +1,9 @@
+<resources>
+  <string name="language">Language</string>
+  <string name="system_language">System default</string>
+  <string name="background_help">Background operation</string>
+  <string name="app_settings">App settings</string>
+  <string name="reconnecting">Waiting to reconnect</string>
+  <string name="reconnect_note">Accessibility is enabled, but Android has not reconnected XGIF yet. Check background restrictions if this persists.</string>
+  <string name="background_note">Closing XGIF does not turn off saving. The ball is only shown in X. If it disappears when you clear recent apps, check background activity, auto-start and battery restrictions in app settings. Some phones also let you lock XGIF in Recents. If the system turned accessibility off, enable it again manually.</string>
+</resources>

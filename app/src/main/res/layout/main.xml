@@ -1,0 +1,60 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screen"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal"
+        android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="20dp"
+        android:focusableInTouchMode="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="34dp" android:layout_height="34dp"
+                android:src="@drawable/ic_launcher" android:importantForAccessibility="no"/>
+            <TextView style="@style/Label" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_marginStart="9dp" android:text="XGIF" android:textSize="22sp" android:textStyle="bold"/>
+            <Button style="@style/Action" android:id="@+id/help"
+                android:text="?" android:textSize="20sp" android:textStyle="bold"
+                android:contentDescription="@string/help" android:background="@drawable/help"/>
+        </LinearLayout>
+        <ImageView android:layout_width="224dp" android:layout_height="124dp" android:layout_marginTop="12dp"
+            android:src="@drawable/art" android:importantForAccessibility="no"/>
+        <TextView style="@style/Label" android:layout_marginTop="10dp" android:text="@string/hero"
+            android:textSize="26sp" android:textStyle="bold" android:gravity="center"/>
+        <TextView style="@style/Caption" android:layout_marginTop="6dp" android:text="@string/intro"
+            android:textSize="14sp" android:gravity="center"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:padding="18dp" android:background="@drawable/card">
+            <TextView style="@style/Label" android:text="@string/link" android:labelFor="@id/link"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="10dp"
+                android:background="@drawable/input">
+                <EditText android:id="@+id/link" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:paddingHorizontal="12dp" android:minHeight="52dp"
+                    android:inputType="textUri|textNoSuggestions" android:maxLength="16384" android:singleLine="true"
+                    android:imeOptions="actionDone|flagNoPersonalizedLearning" android:importantForAutofill="no"
+                    android:background="@null" android:textColor="#222340" android:textColorHint="#65687D"
+                    android:hint="@string/hint" android:textSize="14sp"/>
+                <Button style="@style/Action" android:id="@+id/paste" android:text="@string/paste"/>
+            </LinearLayout>
+            <TextView style="@style/Label" android:layout_marginTop="20dp" android:text="@string/output"/>
+            <RadioGroup android:id="@+id/formats" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:background="@drawable/input" android:padding="3dp"
+                android:orientation="horizontal" android:baselineAligned="false">
+                <RadioButton style="@style/Tab" android:id="@+id/gif" android:text="@string/gif"/>
+                <RadioButton style="@style/Tab" android:id="@+id/small" android:text="@string/small"/>
+                <RadioButton style="@style/Tab" android:id="@+id/mp4" android:text="@string/mp4"/>
+            </RadioGroup>
+            <TextView style="@style/Caption" android:layout_marginTop="10dp" android:id="@+id/detail"
+                android:text="@string/gif_detail"/>
+            <Button style="@style/Action" android:id="@+id/save" android:layout_width="match_parent"
+                android:layout_marginTop="22dp" android:minHeight="54dp" android:background="@drawable/primary"
+                android:foreground="?android:attr/selectableItemBackground" android:textColor="#FFFFFF"
+                android:textSize="17sp" android:text="@string/save"/>
+        </LinearLayout>
+        <Button style="@style/Action" android:id="@+id/local" android:layout_marginTop="8dp" android:text="@string/local"/>
+        <TextView style="@style/Caption" android:layout_marginTop="8dp" android:paddingHorizontal="6dp"
+            android:gravity="center" android:text="@string/privacy"/>
+    </LinearLayout>
+</ScrollView>

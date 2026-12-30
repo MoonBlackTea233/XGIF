@@ -1,0 +1,36 @@
+<resources>
+    <string name="lab_name">XGIF</string>
+    <string name="lab_service">XGIF · Hold GIFs in X</string>
+    <string name="lab_disclosure">This accessibility service reads X controls locally and can perform taps. After you enable it, a labeled press area appears over the center of a recognized X viewer. A short tap there toggles the player controls. A hold opens save options. Start swipes outside the marked area.\n\nAfter you choose a format, XGIF can reveal hidden controls with one tap, then use Share and Copy link or Copy GIF link in X. This replaces your clipboard. XGIF reads the new link in a foreground window. Post IDs go to FxTwitter. Media comes from video.twimg.com. No screenshots or recordings.\n\nTap the ball to pause. While paused, only the foreground package is checked. You can hide the ball or disable the service at any time.</string>
+    <string name="lab_window_error">The GIF menu was detected but Android could not show the save options.</string>
+    <string name="lab_ordinary">Standard save</string>
+    <string name="lab_test">Hold in X</string>
+    <string name="lab_preview">Preview &amp; save</string>
+    <string name="lab_ask">Open settings</string>
+    <string name="lab_cannot">Could not open settings. You can use Preview &amp; save.</string>
+    <string name="lab_missing">Open the official X app manually.</string>
+    <string name="lab_waiting">Not enabled</string>
+    <string name="lab_ready">Ready for setup</string>
+    <string name="lab_finished">Paused</string>
+    <string name="lab_running">Active in X</string>
+    <string name="lab_action">Enable in Accessibility</string>
+    <string name="lab_start">Enable ball and saving</string>
+    <string name="lab_stop">Pause saving</string>
+    <string name="lab_open">Open X</string>
+    <string name="lab_count">Detected</string>
+    <string name="lab_popup">Shown</string>
+    <string name="lab_first">Enable “XGIF · Hold GIFs in X” in Accessibility. Come back and enable the ball and saving.</string>
+    <string name="lab_note">Hold the GIF in a post or inside the marked area in full screen. Tap the ball to pause or resume. Swipe from outside the marks.\n\nXGIF checks X controls and can tap the player. Choosing a format replaces the clipboard with a link. Post IDs go to FxTwitter.</string>
+    <string name="lab_active">Open X and hold a GIF. In full screen look for the XGIF markers on the image.</string>
+    <string name="lab_detected">The save sheet was triggered. To retry, dismiss the menu and hold the GIF.</string>
+    <string name="lab_preview_hint">Hold the playing image and choose a format to save to your gallery.</string>
+    <string name="lab_sample">Play offline sample</string>
+    <string name="lab_load">Load public GIF</string>
+    <string name="lab_current">Post %1$s · GIF %2$d</string>
+    <string name="lab_demo">Offline sample</string>
+    <string name="lab_empty">Load a GIF below to preview it here.</string>
+    <string name="lab_lookup">Loading sends the post ID to FxTwitter. No accessibility access is required.</string>
+    <string name="lab_tap">Hold the animation to show save options.</string>
+    <string name="lab_fallback">Try the offline sample</string>
+    <string name="lab_busy">Preparing preview…</string>
+</resources>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="tile_label">粘贴存 GIF</string>
+    <string name="tile_manual">下拉控制中心，点编辑，添加「粘贴存 GIF」。已添加的话，复制动图链接后点它即可。</string>
+    <string name="paste_tab">粘贴保存</string>
+    <string name="paste_heading">用 X 的长按菜单保存</string>
+    <string name="paste_steps">在 X 帖子里长按动图，点「复制 GIF 链接」。回到这里粘贴，或下拉控制中心使用快捷按钮。</string>
+    <string name="paste_now">粘贴链接选格式</string>
+    <string name="tile_add">添加到控制中心</string>
+    <string name="tile_note">添加「粘贴存 GIF」后，复制链接再下拉点它，就能选格式。此模式下，点粘贴才读取一次剪贴板，无需开启无障碍服务。</string>
+    <string name="paste_bad">没有识别到可用的动图或帖子链接。请用 X 的分享按钮复制原帖链接，或直接分享给「XGIF」。</string>
+    <string name="paste_empty">未读到链接，请先在 X 里复制 GIF 链接。</string>
+    <string name="paste_post">帖子 %1$s\n选好格式后，将向 FxTwitter 查询该编号并保存到相册。</string>
+    <string name="paste_direct">X 动图 · %1$s\n选好格式后，将从 video.twimg.com 下载并保存到相册。</string>
+    <string name="paste_fallback">未弹出菜单？试试粘贴保存</string>
+</resources>

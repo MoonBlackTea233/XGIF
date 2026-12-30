@@ -1,0 +1,9 @@
+<resources>
+  <string name="language">语言</string>
+  <string name="system_language">跟随系统</string>
+  <string name="background_help">后台运行说明</string>
+  <string name="app_settings">应用设置</string>
+  <string name="reconnecting">等待系统重连</string>
+  <string name="reconnect_note">无障碍已授权，系统尚未连接 XGIF。若持续未连接，请查看后台运行说明。</string>
+  <string name="background_note">关闭 XGIF 主界面后，直存仍可运行。悬浮球仅在 X 内显示。如果清理最近任务后失效，请在应用设置中检查后台活动、自启动和电池限制。部分手机还可以在最近任务中锁定 XGIF。如果系统关闭了无障碍开关，需要手动重新开启。</string>
+</resources>

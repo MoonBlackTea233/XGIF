@@ -1,0 +1,8 @@
+<resources>
+    <string name="float_paused">直存已暂停。轻点 X 里的灰色悬浮球即可恢复。</string>
+    <string name="float_remove">隐藏悬浮球并停止识别</string>
+    <string name="float_error">悬浮球显示失败，请检查 XGIF 的无障碍服务状态。</string>
+    <string name="float_missing">暂时无法确认播放器。请轻点画面显示控件，在标记内重新长按 GIF。</string>
+    <string name="float_notice">选好格式后，必要时会轻点画面显示控件，再通过 X 的分享菜单复制链接，覆盖剪贴板。帖子编号会发给 FxTwitter。</string>
+    <string name="float_share_error">未识别到 X 的「复制链接」。可在分享菜单中手动选择「XGIF」。</string>
+</resources>

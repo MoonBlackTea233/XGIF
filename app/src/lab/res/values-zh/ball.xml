@@ -1,0 +1,4 @@
+<resources>
+    <string name="ball_on">XGIF 已开启。轻点暂停，拖动换位置。</string>
+    <string name="ball_off">XGIF 已暂停。轻点开启，拖动换位置。</string>
+</resources>

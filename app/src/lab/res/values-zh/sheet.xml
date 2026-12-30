@@ -1,0 +1,4 @@
+<resources>
+    <string name="sheet_save">保存动图</string>
+    <string name="sheet_direct">选择格式，保存到相册。</string>
+</resources>

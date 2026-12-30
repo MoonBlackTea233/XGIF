@@ -1,0 +1,15 @@
+<resources>
+    <string name="tile_label">Paste X GIF</string>
+    <string name="tile_manual">Open Quick Settings, tap Edit and add “Paste X GIF”. If already added, tap the tile after copying a GIF link.</string>
+    <string name="paste_tab">Paste</string>
+    <string name="paste_heading">Save from the X menu</string>
+    <string name="paste_steps">Hold a GIF in a post, then tap Copy GIF link. Return here and paste, or use the Quick Settings tile.</string>
+    <string name="paste_now">Paste and choose format</string>
+    <string name="tile_add">Add Quick Settings tile</string>
+    <string name="tile_note">The “Paste X GIF” tile opens the format menu without switching back manually. In this mode the clipboard is read once when you tap Paste. No accessibility service required.</string>
+    <string name="paste_bad">No supported X GIF or post link found. Copy the original post link or share it to XGIF.</string>
+    <string name="paste_empty">Could not read a link. Copy the GIF link in X and try again.</string>
+    <string name="paste_post">Post %1$s\nSelecting a format looks up this ID via FxTwitter and saves the GIF to your gallery.</string>
+    <string name="paste_direct">X media · %1$s\nChoosing a format downloads from video.twimg.com and saves to your gallery.</string>
+    <string name="paste_fallback">No menu in X? Try pasting</string>
+</resources>
