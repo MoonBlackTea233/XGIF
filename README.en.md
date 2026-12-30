@@ -1,19 +1,37 @@
 # XGIF
 
-Save a GIF from a public post in the official X app for Android. Hold the image in a post or in the full-screen viewer, then choose a GIF size or the original MP4. No root required.
+**Copy the link in X → open Paste in XGIF → choose a GIF size → wait for “Saved to gallery”.**
 
 **[Download XGIF.apk](https://github.com/MoonBlackTea233/XGIF/releases/download/v0.1.0-alpha.6/XGIF.apk)** · [Release and checksums](https://github.com/MoonBlackTea233/XGIF/releases/tag/v0.1.0-alpha.6) · [简体中文](README.md)
 
-Android 10+ · 0.1.0 Alpha 6 · [MIT](LICENSE)
+Android 10+ · 0.1.0 Alpha 6 · No root required · [MIT](LICENSE)
 
-<img src="docs/viewer-en.png" width="254" alt="XGIF settings rendered in a test environment">
+## Save a GIF to your phone
 
-## Get started
+**If all you see is a link copied message, the GIF still needs to be saved. Start at step 2.** These steps work without Accessibility or the floating button.
+
+1. **Copy the link in X.** Open the original public post, hold the GIF and tap **Copy GIF link**. If that option is missing, open the post’s share menu and tap **Copy link**.
+2. **Switch to XGIF.** Tap the **Paste** tab, then **Paste and choose format**. Keep the link on your clipboard until XGIF reads it.
+3. **Pick a format.** Choose **GIF** or **Small GIF**. If the post has several GIFs, select the one you want. The **MP4** option saves a video.
+4. **Wait for “Saved to gallery”.** Keep the save window open while XGIF downloads and converts the file. Tap **Open** to view the GIF, or find it in `Pictures/XGIF`.
+
+<p>
+  <img src="docs/paste-en.png" width="248" alt="Step 2. Tap Paste and choose format on the Paste tab">
+  <img src="docs/format-en.png" width="278" alt="Step 3. Select GIF or Small GIF">
+</p>
+
+For a shortcut, tap **Add Quick Settings tile** on the **Paste** tab. Next time, copy the link, pull down Quick Settings and tap **Paste X GIF** to go straight to step 3.
+
+## Optional long-press menu in X
+
+**Hold in X** tries to copy the link and open the XGIF save window for you. This depends on your phone and X version. **If the link was copied but the download never started, open XGIF and follow steps 2–4 above.** If a download is already running, wait for it to finish without pasting again.
 
 1. Open **Hold in X** and tap **Enable in Accessibility**. Review the disclosure and turn on **XGIF · Hold GIFs in X** in Android settings.
 2. Return to XGIF, tap **Enable ball and saving**, then **Open X**.
 3. Hold a GIF for half a second. In full screen, press inside the four corner marks. If the marks are missing, tap the player once to reveal the controls. Start swipes outside the marks.
-4. Choose a format. XGIF uses the X menu to copy the link, **replacing the clipboard contents**. If a post contains several GIFs, choose one.
+4. Choose **GIF** or **Small GIF** in the XGIF menu. Copying the link **replaces your clipboard contents**. Select the GIF if prompted and wait for **Saved to gallery**.
+
+<img src="docs/viewer-en.png" width="254" alt="Optional Hold in X settings rendered in a test environment">
 
 Tap the floating button to pause or resume, and drag to move it. It appears only in X. The service runs in its own process with no session timeout. Closing the settings screen preserves your choice. When Android reconnects the service, XGIF restores the previous state. Check **Background operation** if a device restricts background activity or auto-start. If Android revokes access, only you can enable it again.
 
